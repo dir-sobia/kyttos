@@ -1,0 +1,44 @@
+<!doctype html><meta charset=utf-8><style>
+*{box-sizing:border-box;margin:0}
+body{width:1206px;height:2622px;overflow:hidden;position:relative;background:#6d665c;font-family:"Helvetica Neue",Arial,sans-serif}
+#shelf{position:absolute;inset:-120px;filter:blur(26px) saturate(1.15) brightness(.66)}
+.row{position:absolute;left:0;right:0;height:560px;display:flex;align-items:flex-end;gap:14px;padding:0 10px}
+.row i{display:block;flex:none;border-radius:8px}
+.row:after{content:"";position:absolute;left:0;right:0;bottom:-58px;height:58px;background:linear-gradient(#e9e6df,#a7a299)}
+#box{position:absolute;left:70px;top:230px;width:1066px;height:2150px;transform:perspective(3600px) rotateY(-7deg) rotateX(4deg) rotateZ(-2.2deg);border-radius:10px;overflow:hidden;background:#1d4f73;box-shadow:0 70px 120px rgba(0,0,0,.55),0 10px 24px rgba(0,0,0,.45)}
+#edge{position:absolute;right:0;top:0;bottom:0;width:26px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.42))}
+#edgeL{position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,rgba(255,255,255,.4),transparent)}
+.top{padding:74px 74px 46px;color:#fff3d8}
+.top b{display:block;font:800 92px/1 "Avenir Next","Helvetica Neue";letter-spacing:-2px}
+.top span{display:block;margin-top:18px;font:500 35px/1.35 "Avenir Next";opacity:.92}
+.panel{position:absolute;left:46px;right:46px;background:#f7f3ea;color:#1c1a17;border-radius:14px}
+.ing{top:385px;padding:48px 52px 46px}
+.ing p{font-size:43px;line-height:1.36;letter-spacing:-.2px}
+.ing p+p{margin-top:22px}
+.ing b{font-weight:700}
+.small{font-size:31px!important;color:#45403a}
+.nut{top:1030px;padding:34px 52px 26px}
+.nut h3{font-size:38px;display:flex;justify-content:space-between;border-bottom:7px solid #1c1a17;padding-bottom:14px}
+.nut div{display:flex;justify-content:space-between;font-size:35px;padding:13px 0;border-bottom:2px solid #8b857b}
+.nut div.s{padding-left:34px;font-size:32px}
+.foot{position:absolute;left:46px;right:46px;bottom:60px;display:flex;justify-content:space-between;align-items:flex-end;color:#fff3d8;font-size:28px;line-height:1.45}
+.bar{background:#fff;width:370px;height:210px;padding:18px 24px 8px;color:#111;border-radius:6px;font:500 28px "Helvetica Neue";letter-spacing:5px;text-align:center}
+.bar i{display:block;height:146px;background:repeating-linear-gradient(90deg,#111 0 5px,#fff 5px 9px,#111 9px 11px,#fff 11px 18px,#111 18px 26px,#fff 26px 30px,#111 30px 33px,#fff 33px 41px)}
+#paper,#light,#grain{position:absolute;inset:0;pointer-events:none}
+#light{background:radial-gradient(900px 700px at 22% 12%,rgba(255,250,235,.36),transparent 70%),linear-gradient(168deg,rgba(255,255,255,.1),transparent 35%,rgba(0,0,0,.36) 100%)}
+#paper{mix-blend-mode:multiply;opacity:.3}
+#grain{mix-blend-mode:overlay;opacity:.32}
+</style><div id=shelf></div>
+<div id=box>
+ <div class=top><b>Oat &amp; honey bars</b><span>Six chewy bars with almonds and a touch of sea salt.</span></div>
+ <div class="panel ing"><p><b>Ingredients:</b> Whole grain oats, honey, <b>almond</b> flour, <b>whey</b> powder, sunflower oil, malt extract (<b>barley</b>), <b>soy</b> lecithin, sea salt, natural flavours.</p><p><b>May contain sesame.</b></p><p class=small>Store in a cool, dry place. Once opened, eat within 3 days.</p></div>
+ <div class="panel nut"><h3><span>Nutrition</span><span>per 100 g</span></h3><div><span>Energy</span><span>1840 kJ / 438 kcal</span></div><div><span>Fat</span><span>15 g</span></div><div class=s><span>of which saturates</span><span>1.6 g</span></div><div><span>Carbohydrate</span><span>63 g</span></div><div class=s><span>of which sugars</span><span>24 g</span></div><div><span>Fibre</span><span>6.2 g</span></div><div><span>Protein</span><span>9.1 g</span></div><div><span>Salt</span><span>0.45 g</span></div></div>
+ <div class=foot><div>6 × 30 g &nbsp;180 g ℮<br>Best before: see top of box<br>Please recycle this carton</div><div class=bar><i></i>5 012345 678900</div></div>
+ <svg id=paper width=100% height=100%><filter id=p><feTurbulence type=fractalNoise baseFrequency=".012 .009" numOctaves=5 seed=8 /><feDiffuseLighting surfaceScale=9 lighting-color=#fff><feDistantLight azimuth=220 elevation=58 /></feDiffuseLighting></filter><rect width=100% height=100% filter=url(#p) /></svg>
+ <div id=light></div><div id=edge></div><div id=edgeL></div>
+</div>
+<svg id=grain width=100% height=100%><filter id=g><feTurbulence type=fractalNoise baseFrequency=.8 numOctaves=2 /><feColorMatrix type=saturate values=0 /></filter><rect width=100% height=100% filter=url(#g) /></svg>
+<script>
+let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;const c=['#c8443a','#e9b949','#f2ead8','#3d7a52','#2f6c9c','#d9773a','#7c4a2e','#efd9a0','#8fb06a','#f7f7f2','#b03a5b','#4c3a6b'];
+for(let y=0;y<5;y++){const d=document.createElement('div');d.className='row';d.style.top=(y*640-160)+'px';let x=0;while(x<1500){const w=90+r()*170,n=1+Math.floor(r()*3),h=300+r()*230,k=c[Math.floor(r()*c.length)];for(let i=0;i<n;i++){d.insertAdjacentHTML('beforeend',`<i style="width:${w}px;height:${h}px;background:linear-gradient(${k} 0 42%,#fff6 42% 60%,${k} 60%)"></i>`);x+=w+14}}shelf.append(d)}
+</script>

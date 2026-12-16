@@ -1,0 +1,128 @@
+diff -ruN -x *.png a/AppTemplate/App/AppTemplateApp.swift b/AppTemplate/App/AppTemplateApp.swift
+--- a/AppTemplate/App/AppTemplateApp.swift	2026-12-15 11:55:12
++++ b/AppTemplate/App/AppTemplateApp.swift	2026-12-15 12:35:52
+@@ -12,6 +12,8 @@
+     }
+ }
+ 
++enum Cap { static let scene = UserDefaults.standard.string(forKey: "cap") ?? "" }
++
+ struct RootView: View {
+     @Environment(OnboardingStore.self) private var store
+ 
+diff -ruN -x *.png a/AppTemplate/Assets.xcassets/CapPack.imageset/Contents.json b/AppTemplate/Assets.xcassets/CapPack.imageset/Contents.json
+--- a/AppTemplate/Assets.xcassets/CapPack.imageset/Contents.json	1970-01-01 05:00:00
++++ b/AppTemplate/Assets.xcassets/CapPack.imageset/Contents.json	2026-12-15 12:35:52
+@@ -0,0 +1 @@
++{"images": [{"idiom": "universal", "filename": "p.png"}], "info": {"version": 1, "author": "xcode"}}
+\ No newline at end of file
+diff -ruN -x *.png a/AppTemplate/Features/Profiles/PeopleStore.swift b/AppTemplate/Features/Profiles/PeopleStore.swift
+--- a/AppTemplate/Features/Profiles/PeopleStore.swift	2026-12-15 11:55:12
++++ b/AppTemplate/Features/Profiles/PeopleStore.swift	2026-12-15 12:46:21
+@@ -146,6 +146,19 @@
+     func seed(from store: OnboardingStore) {
+         guard !seeded else { return }
+         seeded = true
++        func p(_ id: String, _ name: String, _ rel: String?, _ m: Int, _ r: [(String, Strictness)], _ age: String? = nil, may: MayContainPolicy = .headsUp) -> Person {
++            Person(id: id, name: name, relation: rel, mascot: m, rules: Self.sample(r, mayContain: may), ageBracket: age, isOwner: id == "me")
++        }
++        people = [
++            p("me", "You", nil, 3, [("low_sugar", .moderate), ("artificial_sweeteners", .moderate)]),
++            p("sam", "Sam", "Son", 4, [("peanuts", .strict), ("tree_nuts", .strict)], "9–12", may: .skip),
++            p("mom", "Mom", "Mom", 0, [("low_sodium", .moderate), ("caffeine", .casual)], "55–64"),
++            p("leo", "Leo", "Partner", 6, [("celiac", .strict)]),
++            p("noor", "Noor", "Friend", 8, [("vegan", .strict)]),
++            p("ana", "Ana", "Daughter", 5, [("lactose", .moderate)]),
++        ]
++        if ["family","family-full","family-tour"].contains(Cap.scene) || Cap.scene == "rules" { people = Array(people.prefix(3)) }
++        return
+         var list: [Person] = []
+ 
+         let ownRules = store.isForSomeoneElse ? [] : store.rules
+diff -ruN -x *.png a/AppTemplate/Features/Result/ResultModel.swift b/AppTemplate/Features/Result/ResultModel.swift
+--- a/AppTemplate/Features/Result/ResultModel.swift	2026-12-15 11:55:12
++++ b/AppTemplate/Features/Result/ResultModel.swift	2026-12-15 12:35:52
+@@ -872,6 +872,10 @@
+     /// The first is the label the mock camera shows, word for word. Concept two adds a word we can't confirm,
+     /// a "may contain peanuts", gelatin with no source, a cut-off photo and an unreadable one (spec §8).
+     static let labels: [ScannedLabel] = [
++        ScannedLabel(printedName: "Oat & honey bars", tint: 0x1D4F73,
++                     ingredients: ["Whole grain oats", "Honey", "Almond flour", "Whey powder", "Sunflower oil",
++                                   "Malt extract", "Soy lecithin", "Sea salt", "Natural flavours"], mayContain: ["sesame"],
++                     nutrition: [.sugar: 24, .salt: 0.45, .saturatedFat: 1.6]),
+         ScannedLabel(printedName: "Oat granola with honey", tint: 0xC98A3D,
+                      ingredients: ["Rolled oats", "Cane sugar", "Sunflower oil", "Whey powder", "Honey",
+                                    "Sea salt", "Natural flavouring"], mayContain: ["nuts"],
+diff -ruN -x *.png a/AppTemplate/Features/Result/ResultSheet.swift b/AppTemplate/Features/Result/ResultSheet.swift
+--- a/AppTemplate/Features/Result/ResultSheet.swift	2026-12-15 11:55:12
++++ b/AppTemplate/Features/Result/ResultSheet.swift	2026-12-15 12:46:21
+@@ -11,6 +11,7 @@
+ /// The same sheet opens a past scan from History or Saved (D-108): it shows the verdict from the rules
+ /// that scan was checked with, says when those rules have changed, and Refresh checks it again.
+ struct ResultSheet: View {
++    @Environment(PeopleStore.self) private var people
+     let label: ScannedLabel
+     let past: PastScanContext?
+     @State private var target: ScanTarget
+@@ -40,6 +41,18 @@
+                            detent: $detent, focus: $focus, compactHeight: .constant(0), close: { dismiss() }) { _ in }
+                     .toolbar(.visible, for: .navigationBar)
+             }
++        }
++        .task {
++            if Cap.scene == "family-tour" {
++                try? await Task.sleep(for: .seconds(3.6))
++                withAnimation(Motion.standard) { detent = .large }
++                try? await Task.sleep(for: .seconds(0.15))
++                path.append(PersonRoute(id: "sam"))
++            } else if Cap.scene == "family-word" {
++                try? await Task.sleep(for: .seconds(1.5))
++                let all = people.people
++                focus = IngredientFocus(ingredient: "Malt extract", results: ResultEngine.results(for: all.filter { $0.id == "leo" }, label: label))
++            } else if Cap.scene.hasSuffix("-full") { try? await Task.sleep(for: .seconds(1)); detent = .large }
+         }
+         .presentationDetents([.height(compactHeight), .large], selection: $detent)
+         .onChange(of: compactHeight) { _, height in
+diff -ruN -x *.png a/AppTemplate/Features/Scan/MockCameraFeed.swift b/AppTemplate/Features/Scan/MockCameraFeed.swift
+--- a/AppTemplate/Features/Scan/MockCameraFeed.swift	2026-12-15 11:55:12
++++ b/AppTemplate/Features/Scan/MockCameraFeed.swift	2026-12-15 12:46:21
+@@ -19,11 +19,10 @@
+             ZStack {
+                 LinearGradient(colors: [Color(hex: 0x3A332B), Color(hex: 0x1E1A16)], startPoint: .top, endPoint: .bottom)
+ 
+-                label
+-                    .frame(width: geo.size.width * 0.78)
+-                    .rotationEffect(.degrees(-3))
+-                    .position(x: geo.size.width * 0.5, y: y)
+-                    .blur(radius: zoom > 1 ? 0.3 : 0.6)
++                Image("CapPack").resizable().scaledToFill().scaleEffect(1.5).frame(width: geo.size.width, height: geo.size.height).clipped().blur(radius: 40).overlay(Color.black.opacity(0.25))
++                Image("CapPack").resizable().scaledToFill().mask(LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.07)], startPoint: .top, endPoint: .bottom))
++                    .frame(width: geo.size.width * 1.12)
++                    .position(x: geo.size.width * 0.5, y: y + geo.size.width * 1.12 * 2622 / 1206 * 0.18)
+             }
+             .scaleEffect(zoom * (drift ? 1.015 : 1), anchor: anchor)
+             .offset(x: drift ? 3 : -3, y: drift ? -2 : 2)
+diff -ruN -x *.png a/AppTemplate/Features/Scan/ScanHome.swift b/AppTemplate/Features/Scan/ScanHome.swift
+--- a/AppTemplate/Features/Scan/ScanHome.swift	2026-12-15 11:55:12
++++ b/AppTemplate/Features/Scan/ScanHome.swift	2026-12-15 12:35:52
+@@ -111,7 +111,19 @@
+             people.seed(from: store)
+             history.seed(people: people.people)
+             if store.state.startTab == 1 { showHistory = true }
+-            askForAIIfNeeded()
++            store.update { $0.aiConsentAt = .now }
++            if !store.state.hasPlus { store.recordPurchase(plus: true, trial: true) }
++            Task { @MainActor in
++                try? await Task.sleep(for: .seconds(2.2))
++                switch Cap.scene {
++                case "": break
++                case "camera": break
++                case "rules": showProfiles = true
++                case "retake": ResultMock.force(8); check(from: nil)
++                case let s where s.hasPrefix("p-"): target = .profile(String(s.dropFirst(2))); try? await Task.sleep(for: .seconds(0.6)); shutterCount += 1; check(from: nil)
++                default: shutterCount += 1; check(from: nil)
++                }
++            }
+         }
+         // Someone removed while they were picked: back to Everyone.
+         .onChange(of: people.people.map(\.id)) { _, ids in

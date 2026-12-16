@@ -1,245 +1,204 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kyttos — Before it goes in the basket</title>
-  <meta name="description" content="Kyttos reads a product’s ingredient list for your household — not for a generic healthy person. One sentence in the aisle.">
-  <meta name="theme-color" content="#F8F9F5">
-  <link rel="icon" type="image/png" href="./assets/favicon.png">
-  <link rel="apple-touch-icon" href="./assets/app-icon.png">
-  <meta property="og:title" content="Kyttos — Before it goes in the basket">
-  <meta property="og:description" content="The pack is written for everyone. Kyttos reads it for the person you’re buying for.">
-  <meta property="og:image" content="./assets/og-cover.png">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Kyttos",
-    "applicationCategory": "HealthApplication",
-    "operatingSystem": "iOS",
-    "description": "A personal ingredient reader. Scan a label and get one sentence based on who you are actually buying for."
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kyttos: scan a food label, check it for everyone you feed</title>
+<meta name="description" content="Kyttos reads the ingredients on a food packet and checks them against each person's allergies, diet and limits. It shows who should skip it, and the word that caused it.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f1f1ef">
+<link rel="preload" as="image" href="media/scene.jpg">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="header-inner">
-    <a class="brand" href="#top">
-      <img src="./assets/app-icon.png" alt="" width="36" height="36">
-      <span>Kyttos</span>
-    </a>
-    <nav class="nav" aria-label="Page">
-      <a href="#pack">The pack</a>
-      <a href="#moment">The aisle</a>
-      <a href="#built">How it’s built</a>
-    </nav>
-    <a class="header-cta" href="#download">Get the app</a>
+<!-- Faces from the app (MascotLooks.swift) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></symbol><symbol id="m-you" viewBox="-4 -12 108 112"><path fill="#FFC81F" d="M20 18h60a20 20 0 0 1 20 20v40a20 20 0 0 1-20 20H20A20 20 0 0 1 0 78V38a20 20 0 0 1 20-20Z"/><circle cx="18" cy="20" r="18" fill="#FFC81F"/><circle cx="50" cy="18" r="18" fill="#FFC81F"/><circle cx="82" cy="20" r="18" fill="#FFC81F"/><path d="M12 8c6-8 12-4 14 1 4-4 12-5 12 3-1 7-9 6-13 2-2 6-11 7-13 0Z" fill="#F2559C"/><ellipse cx="22" cy="66" rx="9" ry="5" fill="#FF9433"/><ellipse cx="78" cy="66" rx="9" ry="5" fill="#FF9433"/><circle cx="37" cy="54" r="6" fill="#1D2A24"/><circle cx="63" cy="54" r="6" fill="#1D2A24"/><circle cx="39" cy="52" r="2" fill="#fff"/><circle cx="65" cy="52" r="2" fill="#fff"/><path d="M40 66h20c0 12-20 12-20 0Z" fill="#1D2A24"/></symbol><symbol id="m-sam" viewBox="-4 -12 108 112"><path fill="#2D8CF0" d="M0 12Q0 0 12 0C62 0 100 38 100 88q0 12-12 12H12Q0 100 0 88Z"/><ellipse cx="29" cy="56" rx="9" ry="5" fill="#0E2238"/><ellipse cx="57" cy="56" rx="9" ry="5" fill="#0E2238"/><path d="M35 70q4 6 8 0 4 6 8 0" fill="none" stroke="#0E2238" stroke-width="3" stroke-linecap="round"/><g fill="#0E2238" opacity=".35"><circle cx="18" cy="68" r="1.6"/><circle cx="23" cy="71" r="1.6"/><circle cx="64" cy="71" r="1.6"/><circle cx="69" cy="68" r="1.6"/></g></symbol><symbol id="m-mom" viewBox="-4 -12 108 112"><path d="M50 4V-5M50-4c-4-7-13-7-15-4 3 6 11 7 15 4Zm0 0c4-7 13-7 15-4-3 6-11 7-15 4Z" fill="#2BB565" stroke="#2BB565" stroke-width="2"/><circle cx="50" cy="51" r="49" fill="#FF8CC6"/><ellipse cx="24" cy="62" rx="9" ry="5" fill="#F2559C"/><ellipse cx="76" cy="62" rx="9" ry="5" fill="#F2559C"/><ellipse cx="37" cy="50" rx="5.5" ry="8" fill="#1D2A24"/><ellipse cx="63" cy="50" rx="5.5" ry="8" fill="#1D2A24"/><circle cx="39" cy="47" r="2" fill="#fff"/><circle cx="65" cy="47" r="2" fill="#fff"/><path d="M41 64q9 8 18 0" fill="none" stroke="#1D2A24" stroke-width="4" stroke-linecap="round"/></symbol><symbol id="m-kid" viewBox="-4 -12 108 112"><g fill="#FF9A1F"><circle cx="29" cy="29" r="29"/><circle cx="71" cy="29" r="29"/><circle cx="29" cy="71" r="29"/><circle cx="71" cy="71" r="29"/><circle cx="50" cy="50" r="25"/></g><path d="M50 4c-2-10 12-12 12-4 0 5-7 5-7 0" fill="none" stroke="#E8650C" stroke-width="4" stroke-linecap="round"/><circle cx="37" cy="50" r="6.5" fill="#1D2A24"/><circle cx="63" cy="50" r="6.5" fill="#1D2A24"/><circle cx="39" cy="48" r="2" fill="#fff"/><circle cx="65" cy="48" r="2" fill="#fff"/><path d="M44 65q6 5 12 0" fill="none" stroke="#1D2A24" stroke-width="4" stroke-linecap="round"/><g fill="#E8650C"><circle cx="22" cy="62" r="2"/><circle cx="28" cy="66" r="2"/><circle cx="72" cy="66" r="2"/><circle cx="78" cy="62" r="2"/></g></symbol><symbol id="m-adult" viewBox="-4 -12 108 112"><path fill="#9FD43C" d="M50 0c28 0 48 22 48 50v38q0 12-12 12H14Q2 100 2 88V50C2 22 22 0 50 0Z"/><ellipse cx="36" cy="54" rx="5" ry="8" fill="#1D2A24"/><ellipse cx="64" cy="54" rx="5" ry="8" fill="#1D2A24"/><g fill="none" stroke="#1D2A24" stroke-width="3.5"><circle cx="36" cy="53" r="13"/><circle cx="64" cy="53" r="13"/><path d="M49 52h2"/><path d="M44 75q6 5 12 0" stroke-width="4" stroke-linecap="round"/></g></symbol></svg>
+
+<header class="bar">
+  <a class="mark" href="index.html">Kyttos</a>
+  <nav aria-label="Main"><a href="#how">How it decides</a><a href="#check">Check yours</a><a href="blog/index.html">Blog</a><a href="#questions">Questions</a></nav>
+  <a class="btn small" href="#get" data-get="header"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><use href="#apple"/></svg>Get the app</a>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-copy">
+    <h1 id="h1">Scan the label once. Check it for <em>everyone you feed.</em></h1>
+    <p class="lead">Kyttos reads the ingredients on a food packet and checks them against each person’s allergies, diet and limits. You see who should skip it, and the exact word that caused it.</p>
+    <p class="act"><a class="btn" href="#get" data-get="hero"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><use href="#apple"/></svg>Get Kyttos for iPhone</a><a class="more" href="#who">Try it on this box</a></p>
+  </div>
+  <div class="scene">
+    <div class="phone" id="heroPhone">
+      <video id="film" src="media/scan.mp4" poster="media/family.jpg" width="640" height="1392" muted loop playsinline preload="auto" aria-label="The app scans a box of oat and honey bars. The answer: skip this for Sam, tree nut. A heads-up for you, good for Mom."></video>
     </div>
-  </header>
+    <button id="pause" type="button" aria-label="Pause the video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M8 5l11 7-11 7z"/></svg></button>
+  </div>
+</section>
 
-  <main id="main">
-    <section class="hero" id="top">
-      <p class="masthead">
-        <span>Kyttos</span>
-        <span>A shopping companion</span>
-        <span>iPhone</span>
-      </p>
+<section class="strip" aria-label="What Kyttos checks for">
+  <p class="wrap"><b>Checks labels for</b> <a href="#check" data-pick="peanuts,tree_nuts" data-word="arachis oil">nut allergies</a> <a href="#check" data-pick="milk" data-word="sodium caseinate">milk allergy</a> <a href="#check" data-pick="celiac" data-word="malt extract">celiac disease</a> <a href="#check" data-pick="lactose" data-word="whey powder">lactose intolerance</a> <a href="#check" data-pick="ibs" data-word="inulin">IBS</a> <a href="#check" data-pick="histamine" data-word="aged cheese">histamine</a> <a href="#check" data-pick="diabetes" data-word="maltodextrin">diabetes</a> <a href="#check" data-pick="migraine" data-word="monosodium glutamate">migraine</a> <a href="#check" data-pick="vegan" data-word="carmine">vegan</a> <a href="#check" data-pick="halal" data-word="gelatin">halal</a> <a class="all" href="#check">and 99 more</a></p>
+</section>
 
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">You already know how to shop. The pack is the hard part.</p>
-          <h1>Before it goes in the basket.</h1>
-          <p class="lead">
-            Point Kyttos at the ingredient list. In a few seconds it tells you —
-            in one sentence — whether this product works for you, your child,
-            or whoever you’re standing there buying for.
-          </p>
-          <p class="lead-sub">
-            Not a health score. Not a lecture. The thing you needed under the fluorescent lights.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-solid" href="#download">
-              <img src="./assets/ic_apple.svg" alt="" width="16" height="16">
-              App Store
-            </a>
-            <p class="fine">Available on iPhone.</p>
-          </div>
+<section class="who" id="who" aria-labelledby="whoTitle">
+  <div class="wrap case">
+      <div class="head"><h2 id="whoTitle">Who do you read labels for?</h2>
+        <p class="lead">It’s the same box each time. The answer changes with the person.</p>
+        <fieldset class="picks" id="picks"><legend class="sr">Choose a person</legend></fieldset></div>
+      <div class="carton">
+        <div class="print" id="print">
+          <p><b>Ingredients:</b> Whole grain oats, <span data-w="honey">honey</span>, <span data-w="almond"><b>almond</b> flour</span>, <span data-w="whey"><b>whey</b> powder</span>, sunflower oil, <span data-w="malt">malt extract (<b>barley</b>)</span>, <b>soy</b> lecithin, sea salt, natural flavours.</p>
+          <p><b>May contain sesame.</b></p>
+          <dl><div><dt>of which sugars</dt><dd><span data-w="sugar">24 g</span></dd></div><div><dt>Salt</dt><dd><span data-w="salt">0.45 g</span></dd></div></dl>
         </div>
-
-        <figure class="device-wrap" aria-label="Kyttos reading a yoghurt label">
-          <div class="device" data-mood="neutral" id="hero-device">
-            <div class="device-bezel">
-              <div class="island" aria-hidden="true"></div>
-              <div class="camera-view">
-                <img src="./assets/label-yogurt.png" alt="Back of a yoghurt pot, showing the ingredient list.">
-                <div class="camera-dim"></div>
-                <p class="camera-hint">Point at the list</p>
-              </div>
-              <div class="sheet" id="hero-sheet">
-                <div class="sheet-handle" aria-hidden="true"></div>
-                <div class="sheet-top">
-                  <p class="profile-chip" id="hero-chip">Reading…</p>
-                  <span class="status-dot" id="hero-dot" aria-hidden="true"></span>
-                </div>
-                <h2 class="verdict" id="hero-verdict" aria-live="polite">Reading the label…</h2>
-                <p class="reason" id="hero-reason"></p>
-                <div class="chips" id="hero-chips" aria-live="polite"></div>
-                <button class="sheet-more" type="button" id="sheet-toggle">Tap to see all 4 ingredients</button>
-                <ul class="ing-list" id="ing-list" hidden>
-                  <li data-flag="milk"><span class="dot solid"></span><div><strong>Pasteurised milk</strong><em>Direct dairy</em></div></li>
-                  <li data-flag="milk histo"><span class="dot solid"></span><div><strong>Yoghurt culture</strong><em>From milk · fermented</em></div></li>
-                  <li data-flag="histo"><span class="dot hollow"></span><div><strong>Lactic cultures</strong><em>Worth knowing</em></div></li>
-                  <li><span class="dot mute"></span><div><strong>Pectin</strong><em>Quiet</em></div></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <figcaption>A real pack. A human sentence. No traffic-light score.</figcaption>
-        </figure>
       </div>
+      <div class="phone" id="casePhone"></div>
+      <div class="told" aria-live="polite"><h3 id="toldTitle"></h3><p id="toldText"></p></div>
+  </div>
+</section>
 
-      <div class="demo-intro" id="pack">
-        <p class="kicker">Try it like a household</p>
-        <h2>Same yoghurt. Three people at home.</h2>
-        <p>The pack does not change. The sentence should. Tap who you’re shopping for — the way you would in the aisle, with one thumb.</p>
-      </div>
-
-      <div class="people" role="tablist" aria-label="Household profiles">
-        <button class="person is-active" role="tab" aria-selected="true" id="tab-leo" data-profile="leo">
-          <span class="person-name">Leo</span>
-          <span class="person-meta">6 years old · dairy, strict</span>
-          <span class="person-line">You do the shop. He doesn’t get a second chance at the label.</span>
-        </button>
-        <button class="person" role="tab" aria-selected="false" id="tab-maja" data-profile="maja">
-          <span class="person-name">Maja</span>
-          <span class="person-meta">Histamine · moderate</span>
-          <span class="person-line">Fermented things can wreck a week. The allergen box is silent.</span>
-        </button>
-        <button class="person" role="tab" aria-selected="false" id="tab-erik" data-profile="erik">
-          <span class="person-name">Erik</span>
-          <span class="person-meta">Tree nuts only</span>
-          <span class="person-line">This pot is fine for him. That is also useful information.</span>
-        </button>
-      </div>
-      <p class="demo-status" id="demo-status">You’re shopping for Leo. Dairy is a hard stop.</p>
-    </section>
-
-    <section class="band band-aisle" id="moment">
-      <img class="band-photo" src="./assets/aisle-dairy.png" alt="A quiet supermarket dairy aisle.">
-      <div class="caption-card">
-        <p class="kicker">The moment</p>
-        <h2>Fluorescent lights. Tiny print. Someone at home who can’t have milk.</h2>
-        <p>You turn the pot around. The type is smaller than your patience. Google will give you fourteen tabs and still not know that you’re shopping for Leo.</p>
-      </div>
-    </section>
-
-    <section class="split" id="why">
-      <div class="split-photo">
-        <img src="./assets/hand-label.png" alt="A shopper holding a packet in a supermarket aisle, reading the back of the pack.">
-      </div>
-      <div class="split-copy">
-        <p class="kicker">Why this exists</p>
-        <h2>Generic apps rate the product. You don’t buy products for a generic person.</h2>
-        <p>Database apps look up a barcode and paint it green or red for “people.” Kyttos reads the list in your hand, against the household you actually have — conditions, allergies, a pregnancy, a child who cannot guess.</p>
-        <p>If you have histamine intolerance, you already know the allergen box never mentioned you. If you shop for two different people in the same trip, you already know a single “healthy” rating is useless.</p>
-        <p>This is the missing sentence. Then you put it in the basket, or you don’t.</p>
-      </div>
-    </section>
-
-    <section class="panel" id="built">
-      <header class="panel-head">
-        <p class="kicker">On the pack, so to speak</p>
-        <h2>Built the way you’d want it after work, in the shop.</h2>
-        <p>Not ten features competing for a screenshot. A few things that have to be true or the app is theatre.</p>
-      </header>
-
-      <dl class="spec">
-        <div>
-          <dt>The scanner</dt>
-          <dd>Open the camera. Point it at the list. If the pot is curved, the print is tired, or the label is wrecked — type it. Same analysis. The aisle is not a studio.</dd>
-        </div>
-        <div>
-          <dt>One sentence, then a reason</dt>
-          <dd>Skip this — it has milk. Because of his dairy allergy. No score, no percentage, no wall of text while someone queues behind you. Pull up only if you want the full list.</dd>
-        </div>
-        <div>
-          <dt>A household, not a user</dt>
-          <dd>Separate profiles under one account. Yourself, a child, a partner, a parent. Switch from the scanner with one tap. Every scan belongs to whoever was active — so you don’t “save” a yoghurt as safe and later feed it to the wrong person.</dd>
-        </div>
-        <div>
-          <dt>Histamine, named</dt>
-          <dd>Not buried in a generic condition chip. Direct sources, liberators, DAO blockers, and the processing that never makes the ingredients line — aged, cured, smoked, pickled. You set how loud it gets. The allergen box never did this for you. A barcode database can’t.</dd>
-        </div>
-        <div>
-          <dt>Pregnant, on purpose</dt>
-          <dd>A life-stage toggle, not a condition to apologise for. It watches for the usual label-visible cautions — alcohol, caffeine, unpasteurised dairy — and speaks like a friend. It will not diagnose, and it will not pretend a label knows how you cook fish.</dd>
-        </div>
-        <div>
-          <dt>It gets more useful, not less</dt>
-          <dd>Every scan is kept. Add an allergy in November and re-check what you bought in March. Safe and avoid lists are per person, for the next time you’re in a hurry. An optional weekly note: what you scanned, what was flagged, one ingredient that actually matters to you. Not a marketing ping.</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section class="honest">
-      <div class="honest-copy">
-        <p class="kicker">Read this part</p>
-        <h2>We are not here to grade your groceries.</h2>
-        <p>Kyttos will not tell you that a yoghurt is “73% healthy.” It will not look up a barcode and hope the manufacturer’s database is having a good day. It will not count your calories, ping you about recalls, or turn shopping into a feed.</p>
-        <p>It reads what’s printed. It places that against the people you shop for. When the label cannot tell the whole story, it should say so — not invent a confident answer because confident answers convert.</p>
-        <p>If that sounds smaller than the usual app pitch: good. The aisle is already loud enough.</p>
-      </div>
-      <ul class="not-list">
-        <li>Not a medical diagnosis</li>
-        <li>Not a product database</li>
-        <li>Not a nutrition tracker</li>
-        <li>Not a social network</li>
-      </ul>
-    </section>
-
-    <section class="homecoming">
-      <figure>
-        <img src="./assets/og-cover.png" alt="A kitchen table in daylight: a receipt, an open yoghurt, a phone face down.">
-        <figcaption>After the shop: the useful part is that the scan is still there when the household changes.</figcaption>
-      </figure>
-    </section>
-
-    <section class="download" id="download">
-      <div class="download-copy">
-        <p class="kicker">Take it with you</p>
-        <h2>If you shop for a real household, this was overdue.</h2>
-        <p>Kyttos is on the iPhone, for anyone who shops for a real household. Send a scan to the family chat if that’s how you actually decide.</p>
-        <a class="btn btn-solid btn-lg" href="https://apps.apple.com/" rel="noopener noreferrer" target="_blank">
-          <img src="./assets/ic_apple.svg" alt="" width="18" height="18">
-          Download on the App Store
-        </a>
-        <p class="fine">iPhone.</p>
-      </div>
-      <figure class="share-figure">
-        <img src="./assets/share-card.png" alt="A quiet share card: Skip this — it has milk. Because of Leo's dairy allergy.">
-        <figcaption>What you send to the group. Not a dashboard screenshot.</figcaption>
-      </figure>
-    </section>
-  </main>
-
-  <footer class="site-footer">
+<section class="how" id="how" aria-labelledby="howTitle">
+  <div class="wrap split">
     <div>
-      <p class="brand-foot">Kyttos</p>
-      <p>Know what’s inside. Shop with confidence — for the people who actually eat it.</p>
+      <h2 id="howTitle">The AI reads the label. It doesn’t make the decision.</h2>
+      <p class="lead">Your rules do, checked against our own ingredient list. Here is one word from that box, all the way through.</p>
+      <ol class="trace">
+        <li><h3>Read</h3><p>AI turns the photo into a list of words, in the order they’re printed.</p><p class="val">malt extract</p></li>
+        <li><h3>Look up</h3><p>Each word is looked up in our list of 32,730 printed names: E-numbers, misspellings and other languages included.</p><p class="val">malt extract <i>is made from</i> barley <i>which has</i> gluten</p></li>
+        <li><h3>Check</h3><p>The match is held against the rules you set for each person.</p><p class="val">Leo <i>has</i> celiac disease <i>set to</i> Skip</p></li>
+        <li><h3>Answer</h3><p>You get one clear verdict, with the word behind it.</p><p class="val bad">Skip this one. It has malt extract (gluten).</p></li>
+      </ol>
     </div>
-    <p class="legal">Kyttos is informational. It does not diagnose, prescribe, or replace medical or prenatal care. Results are based on what’s printed on the pack and the profile you had open.</p>
-    <p class="copy">© <span id="year">2026</span> Kyttos. A one-pager, on purpose.</p>
-  </footer>
+    <div class="phone"><img src="media/word.jpg" width="640" height="1392" loading="lazy" alt="The app’s page for malt extract: a gluten source, made from sprouted barley. Leo: skip this."></div>
+  </div>
+</section>
 
-  <script src="./js/main.js"></script>
+<section class="check" id="check" aria-labelledby="checkTitle">
+  <div class="wrap checker">
+    <div class="side">
+      <h2 id="checkTitle">Is yours on the list?</h2>
+      <p class="lead">Kyttos checks for 110 allergies, conditions, diets and limits. Tick yours, then type an ingredient.</p>
+      <div class="tabs" id="tabs" role="group" aria-label="Kind"></div>
+      <label class="find"><span class="sr">Search the list</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm5 12 5 5"/></svg><input id="find" type="search" placeholder="Search, like “celiac” or “nuts”" autocomplete="off"></label>
+      <div class="chips" id="chips" role="group" aria-label="Allergies, conditions, diets and limits"></div>
+      <button class="more plainbtn" id="showAll" type="button"></button>
+      <p class="own" id="own">Don’t see yours? You can add your own in the app, and it watches for that too.</p>
+      <form class="try" id="try"><label for="word">Now type an ingredient</label>
+        <div class="field"><input id="word" type="text" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" value="whey powder"><button class="btn" type="submit">Check</button></div>
+        <div class="hints" id="hints" aria-label="Suggestions" role="group"></div></form>
+    </div>
+    <div class="stagep">
+      <div class="phone live"><div class="cam"></div><div class="sheet" id="sheet" tabindex="0" role="region" aria-label="The answer, as the app shows it"></div></div>
+      <p class="quiet">A small demo with <span id="demoCount">219</span> ingredients. The app reads the whole label and knows 32,730 names.</p>
+    </div>
+    <p class="sr" id="said" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="chat" aria-labelledby="chatTitle">
+  <div class="wrap">
+    <h2 id="chatTitle">“Can’t I just ask ChatGPT?”</h2>
+    <p class="lead">For one packet, you can. For a weekly shop with other people’s allergies in it, the difference shows.</p>
+    <table>
+      <thead><tr><td></td><th scope="col">A chatbot</th><th scope="col">Kyttos</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Who decides</th><td data-h="A chatbot">The AI, in its own words</td><td data-h="Kyttos">Rules you set, the same for every packet</td></tr>
+        <tr><th scope="row">Who it checks for</th><td data-h="A chatbot">Whoever you describe</td><td data-h="Kyttos">Everyone you’ve added, in one scan</td></tr>
+        <tr><th scope="row">What you get</th><td data-h="A chatbot">A paragraph to read in the aisle</td><td data-h="Kyttos">One verdict each, and the word that caused it</td></tr>
+        <tr><th scope="row">A blurry photo</th><td data-h="A chatbot">It may fill in the gaps</td><td data-h="Kyttos">It asks you to take it again</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="family" id="family" aria-labelledby="familyTitle">
+  <div class="wrap split flip">
+    <div class="pair">
+      <div class="phone"><img src="media/rules.jpg" width="640" height="1392" loading="lazy" alt="Profiles in the app: You with low sugar and artificial sweeteners, Sam with peanuts and tree nuts, Mom with low sodium and caffeine."></div>
+      <div class="phone"><img src="media/family-full.jpg" width="640" height="1392" loading="lazy" alt="One scan for everyone: Sam skip this, you heads-up, Mom good."></div>
+    </div>
+    <div>
+      <div class="faces" aria-hidden="true"><svg><use href="#m-you"/></svg><svg><use href="#m-sam"/></svg><svg><use href="#m-mom"/></svg><svg><use href="#m-kid"/></svg><svg><use href="#m-adult"/></svg></div>
+      <h2 id="familyTitle">Set everyone up once. Then just scan.</h2>
+      <p class="lead">Give each person their own rules, from 110 allergies, conditions, diets and limits.</p>
+      <p>You choose how strict each one is. A nut allergy can be a firm skip. Cutting down on sugar can be a gentle heads-up.</p>
+      <p>Cooking for a friend on Saturday? Add them too.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" aria-labelledby="revTitle">
+  <div class="wrap"><h2 id="revTitle">From people who use it</h2><ul class="quotes" id="quotes"></ul></div>
+</section>
+
+<section class="why" aria-labelledby="whyTitle">
+  <div class="wrap split">
+    <div>
+      <h2 id="whyTitle">Why we built it</h2>
+      <p class="big">The answer is almost always on the packet. It’s just printed in words most of us never learned.</p>
+      <p>Checking one box is fine. Checking a full cart, for four people, every week, is when a word slips past. We built Kyttos for that shop.</p>
+      <p><a class="more" href="words/index.html">Look up a word</a></p>
+    </div>
+    <dl class="words">
+      <div><dt>Whey</dt><dd>milk</dd></div>
+      <div><dt>Sodium caseinate</dt><dd>milk</dd></div>
+      <div><dt>Malt extract</dt><dd>gluten</dd></div>
+      <div><dt>Einkorn</dt><dd>wheat</dd></div>
+      <div><dt>Albumin</dt><dd>egg</dd></div>
+      <div><dt>E120</dt><dd>insects</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="guides-sec" aria-labelledby="guidesTitle">
+  <div class="wrap"><div class="row"><h2 id="guidesTitle">Find your label guide</h2><a class="more" href="guides/index.html">All 35 guides</a></div><p class="lead">The words to look for, and what a label can’t tell you.</p><div class="guidecols"><!-- guides --><div><h3>Allergies</h3><ul class="guides"><li><a class="s-allergen" href="guides/peanut-allergy.html"><img src="media/icons/peanuts.svg" width="32" height="32" alt="" loading="lazy">Peanut allergy</a></li><li><a class="s-allergen" href="guides/tree-nut-allergy.html"><img src="media/icons/tree_nuts.svg" width="32" height="32" alt="" loading="lazy">Tree nut allergy</a></li><li><a class="s-allergen" href="guides/milk-allergy.html"><img src="media/icons/milk.svg" width="32" height="32" alt="" loading="lazy">Milk allergy</a></li><li><a class="s-allergen" href="guides/egg-allergy.html"><img src="media/icons/eggs.svg" width="32" height="32" alt="" loading="lazy">Egg allergy</a></li><li><a class="s-allergen" href="guides/wheat-allergy.html"><img src="media/icons/wheat.svg" width="32" height="32" alt="" loading="lazy">Wheat allergy</a></li><li><a class="s-allergen" href="guides/shellfish-allergy.html"><img src="media/icons/shellfish.svg" width="32" height="32" alt="" loading="lazy">Shellfish allergy</a></li></ul></div><div><h3>Conditions</h3><ul class="guides"><li><a class="s-condition" href="guides/celiac-disease.html"><img src="media/icons/celiac.svg" width="32" height="32" alt="" loading="lazy">Celiac disease</a></li><li><a class="s-condition" href="guides/lactose-intolerance.html"><img src="media/icons/lactose.svg" width="32" height="32" alt="" loading="lazy">Lactose intolerance</a></li><li><a class="s-condition" href="guides/ibs.html"><img src="media/icons/ibs.svg" width="32" height="32" alt="" loading="lazy">IBS</a></li><li><a class="s-condition" href="guides/diabetes.html"><img src="media/icons/diabetes.svg" width="32" height="32" alt="" loading="lazy">Diabetes</a></li><li><a class="s-condition" href="guides/histamine-intolerance.html"><img src="media/icons/histamine.svg" width="32" height="32" alt="" loading="lazy">Histamine intolerance</a></li><li><a class="s-condition" href="guides/migraine.html"><img src="media/icons/migraine.svg" width="32" height="32" alt="" loading="lazy">Migraine</a></li></ul></div><div><h3>Diets</h3><ul class="guides"><li><a class="s-diet" href="guides/vegan.html"><img src="media/icons/vegan.svg" width="32" height="32" alt="" loading="lazy">Vegan</a></li><li><a class="s-diet" href="guides/vegetarian.html"><img src="media/icons/vegetarian.svg" width="32" height="32" alt="" loading="lazy">Vegetarian</a></li><li><a class="s-diet" href="guides/halal.html"><img src="media/icons/halal.svg" width="32" height="32" alt="" loading="lazy">Halal</a></li><li><a class="s-diet" href="guides/kosher.html"><img src="media/icons/kosher.svg" width="32" height="32" alt="" loading="lazy">Kosher</a></li><li><a class="s-diet" href="guides/gluten-free.html"><img src="media/icons/gluten_free.svg" width="32" height="32" alt="" loading="lazy">Gluten-free</a></li><li><a class="s-diet" href="guides/dairy-free.html"><img src="media/icons/dairy_free.svg" width="32" height="32" alt="" loading="lazy">Dairy-free</a></li></ul></div><!-- /guides --></div></div>
+</section>
+
+<section class="posts-sec" aria-labelledby="blogTitle">
+  <div class="wrap"><div class="row"><h2 id="blogTitle">Labels, explained</h2><a class="more" href="blog/index.html">All posts</a></div><ul class="posts"><!-- posts --><li class="post"><a href="blog/whey-casein-lactose.html"><div class="thumb s-sky" aria-hidden="true"><p>Cocoa, <span class="mk warn">whey powder</span>, sugar, sodium caseinate</p></div><p class="topic">Milk and lactose</p><h3>Whey, casein or lactose: which one matters to you?</h3><p>A milk allergy and lactose intolerance are different problems.</p></a></li><li class="post"><a href="blog/what-may-contain-means.html"><div class="thumb s-blush" aria-hidden="true"><p>Oats, sugar, sunflower oil. <span class="mk warn">May contain peanuts.</span></p></div><p class="topic">Food allergies</p><h3>What “may contain” really means</h3><p>“May contain” warnings are voluntary in the US.</p></a></li><li class="post"><a href="blog/reading-labels-with-ibs.html"><div class="thumb s-lilac" aria-hidden="true"><p>Chicken, rice, salt, <span class="mk warn">garlic powder</span>, spices</p></div><p class="topic">IBS and FODMAPs</p><h3>Reading a food label when you have IBS</h3><p>The high-FODMAP words worth knowing on a label, why garlic powder counts even at the end of the list, and what no label can tell you.</p></a></li><!-- /posts --></ul></div>
+</section>
+
+<section class="ask" id="questions" aria-labelledby="qTitle">
+  <div class="wrap split">
+    <div class="stick"><h2 id="qTitle">Straight answers</h2>
+      <div class="phone"><img src="media/retake.jpg" width="640" height="1392" loading="lazy" alt="The camera after a bad photo: “Couldn’t read the whole list. Move closer and avoid glare.”"></div></div>
+    <div class="faq">
+      <details open><summary>Can I rely on it for a serious allergy?</summary><p>Use it as a second pair of eyes, never the only one. It reads what’s printed and it can misread a photo, so it will never tell you a food is safe. Check the packet yourself and follow your doctor’s advice.</p></details>
+      <details><summary>What if it can’t read the label?</summary><p>It says so and asks for another photo. If it finds a word it doesn’t know that could matter to someone, it tells you to check the label.</p></details>
+      <details><summary>Does the product have to be in a database?</summary><p>No. It reads the ingredient list itself, so it works on a packet it has never seen.</p></details>
+      <details><summary>Which languages can it read?</summary><p>English, Swedish, Finnish, Norwegian, Danish and Icelandic. The app itself is in English.</p></details>
+      <details><summary>Where does my photo go?</summary><p>To an AI service that reads the text. Your name isn’t sent with it, and the app asks you before your first scan.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="get" id="get" aria-labelledby="getTitle">
+  <div class="wrap">
+    <div>
+      <h2 id="getTitle">Take it on your <em>next shop.</em></h2>
+      <p class="lead">Add the people you feed, then scan the first packet you pick up.</p>
+      <p class="act"><a class="btn light" href="#get" data-get="close"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><use href="#apple"/></svg>Get Kyttos for iPhone</a></p>
+    </div>
+    <div class="phone crop"><img src="media/family.jpg" width="640" height="1392" loading="lazy" alt=""></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><p>Kyttos reads packaging. It isn’t medical advice. Always check the label yourself.</p><p><a href="guides/index.html">Guides</a> <a href="blog/index.html">Blog</a> <a href="words/index.html">Word list</a></p></footer>
+
+<div class="dock" id="dock" inert><a class="btn" href="#get" data-get="dock"><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><use href="#apple"/></svg>Get Kyttos for iPhone</a></div>
+
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <button class="x" id="closeDialog" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <h2 id="dialogTitle">Kyttos isn’t in the App Store yet.</h2>
+  <p>Leave your email and we’ll write on launch day.</p>
+  <form id="signup"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><button class="btn" type="submit">Tell me at launch</button><p id="dialogNote" role="status"></p></form>
+</dialog>
+<script src="link.js"></script>
+<script src="app.js"></script>
+<script src="check-data.js"></script>
+<script src="check.js"></script>
 </body>
 </html>
