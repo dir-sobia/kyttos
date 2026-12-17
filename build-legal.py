@@ -39,7 +39,7 @@ def blocks(lines):
             head = cells(rows[0]); body = [cells(r) for r in rows[2:]]
             t = "<table><thead><tr>" + "".join(f'<th scope="col">{inline(c)}</th>' for c in head) + "</tr></thead><tbody>"
             for r in body:
-                t += f'<tr><th scope="row">{inline(r[0])}</th>' + "".join(f"<td>{inline(c)}</td>" for c in r[1:]) + "</tr>"
+                t += f'<tr><th scope="row">{inline(r[0])}</th>' + "".join(f'<td data-label="{escape(head[j+1], quote=True)}">{inline(c)}</td>' for j, c in enumerate(r[1:])) + "</tr>"
             out.append(t + "</tbody></table>"); continue
         if l.startswith("- "):
             items = []
