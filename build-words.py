@@ -39,7 +39,7 @@ PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><meta name="robots" content="noindex"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png"><link rel="manifest" href="../site.webmanifest"><link rel="stylesheet" href="../styles.css"></head>
 <body><header class="bar"><a class="mark" href="../index.html">Kyttos</a><nav>{nav}</nav><a class="btn small" href="../index.html#get" data-get="words-header">APPLE_ICONGet the app</a></header>
-<main class="doc">{body}</main><script src="../link.js"></script></body></html>
+<main class="doc">{body}</main><footer class="foot"><p>Kyttos reads packaging. It isn’t medical advice. Always check the label yourself.</p><p><a href="../guides/index.html">Guides</a> <a href="../blog/index.html">Blog</a> <a href="../words/index.html">Word list</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/consumer-health-data/">Consumer Health Data</a></p></footer><script src="../link.js"></script></body></html>
 """.replace("APPLE_ICON", '<svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="' + APPLE + '"/></svg>')
 TONE = {"Skip this": "skip-t", "Heads-up": "heads-t"}
 

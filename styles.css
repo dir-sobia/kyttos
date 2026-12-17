@@ -240,3 +240,13 @@ main > section.band:not(.hero) { background: linear-gradient(150deg, var(--pass-
 @media (max-width: 820px) { .who { background-image: linear-gradient(rgba(241, 241, 239, 0), var(--ground) 560px); } }
 @media (max-width: 480px) { .guides { column-gap: 12px !important; } .guides a { gap: 8px; font-size: 15px; } .guides img { width: 36px; height: 36px; padding: 5px; border-radius: 12px; } .group .guides { padding: 8px 14px; } }
 @media (max-width: 374px) { .guides, .guidecols .guides { grid-template-columns: minmax(0, 1fr); } }
+
+/* Legal pages */
+.legal hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0 0; }
+.legal h2 { margin-top: 40px; } .legal h3 { font-size: 22px; margin-top: 32px; }
+.legal ul, .legal ol { margin-top: 14px; padding-left: 24px; } .legal li { margin-top: 8px; }
+.legal .callout-legal { margin: 32px 0 0; padding: 8px 28px 28px; background: #fff; border-radius: 24px; }
+.legal .callout-legal h2 { margin-top: 20px; }
+.legal table { width: 100%; } .legal thead th { text-align: left; padding: 16px 20px 16px 0; font-weight: 700; }
+.legal thead th:first-child, .legal tbody th { padding-left: 24px; }
+@media (max-width: 820px) { .legal thead { display: none; } .legal tbody tr { display: block; } .legal tbody th, .legal td { display: block; } .legal tbody th { padding-top: 18px; } .legal .callout-legal { padding: 4px 20px 22px; } }

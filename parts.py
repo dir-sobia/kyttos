@@ -53,7 +53,7 @@ def page(title, desc, body, path, extra="", scripts=""):
 <body><a class="skip" href="#main">Skip to content</a><svg width="0" height="0" style="position:absolute" aria-hidden="true">{SYMBOL}</svg>
 <header class="bar"><a class="mark" href="../index.html">Kyttos</a><nav aria-label="Main"><a href="../guides/index.html">Guides</a><a href="../blog/index.html">Blog</a></nav><a class="btn small" href="../index.html#get" data-get="page-header">{APPLE}Get the app</a></header>
 <main id="main">{body}</main>
-<footer class="foot"><p>Kyttos reads packaging. It isn’t medical advice. Always check the label yourself.</p><p><a href="../guides/index.html">Guides</a> <a href="../blog/index.html">Blog</a> <a href="../words/index.html">Word list</a></p></footer>
+<footer class="foot"><p>Kyttos reads packaging. It isn’t medical advice. Always check the label yourself.</p><p><a href="../guides/index.html">Guides</a> <a href="../blog/index.html">Blog</a> <a href="../words/index.html">Word list</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/consumer-health-data/">Consumer Health Data</a></p></footer>
 <script src="../link.js"></script>{scripts}</body></html>
 """
 
