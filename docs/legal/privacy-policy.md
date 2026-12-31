@@ -1,7 +1,7 @@
 # Kyttos Privacy Policy
 
 **Effective date:** December 17, 2026
-**Last updated:** December 17, 2026
+**Last updated:** December 31, 2026
 
 Kyttos is an iPhone app that reads the ingredient label on a food pack and tells you how it fits the rules you set. This policy explains what information Kyttos collects, why, where it goes, how long we keep it and what you can do about it.
 
@@ -17,7 +17,7 @@ If you don't agree with this policy, please don't use Kyttos.
 
 - **There is no sign-up.** Kyttos doesn't ask for your email, phone number or a password. It gives your iPhone a random ID instead. If you want your data on a new iPhone, you can choose to sign in with Apple from Settings; you never have to.
 - **Your rules are health information, and we treat them that way.** The allergies, conditions and diets you choose are stored on our server under that random ID so they aren't lost.
-- **Label photos are read by an AI service.** To read a label we send the photo to Google's Gemini AI. It never receives your name, your age, your profile names or your ID.
+- **Label photos are read by an AI service.** To read a label or product page, we send the photo or the product's page text (without web cookies or URL tracking parameters) to Google's Gemini AI. It never receives your name, your age, your profile names or your ID.
 - **We measure how the app is used, not who you are.** Usage events go to our analytics provider without your name, rules, photos or label contents.
 - **We don't sell your data.** We don't share it for advertising, we don't run ads, and we don't track you across other apps and websites.
 - **We don't train AI on your data**, and we don't allow our AI provider to.
@@ -99,6 +99,7 @@ Reading a label needs an AI model that can read photos. Kyttos uses **Google's G
 
 **What is sent to the AI service:**
 - The label photo, resized.
+- When you paste a product link, the product's own text blocks from that web page (with query strings and tracking parameters removed) and, if needed, the product's pack photos.
 - The ingredient words read from it.
 - On some scans, the kinds of things to look for (for example "milk" or "gluten"), so the AI can check ingredients our own database doesn't recognise. These are sent as a plain list with nobody attached to them.
 - If you type your own rule, the text you typed, once, so it can be turned into ingredient words to watch for.
@@ -126,7 +127,7 @@ We don't sell your personal data, and we don't share it with anyone for their ow
 | Provider | What it does for us | What it receives |
 |---|---|---|
 | **Supabase** (database, file storage, server functions) | Stores your profiles, rules, scan history and label photos; runs the server code that talks to the AI | Everything in section 2 that is stored on our server |
-| **Google** (Gemini API) | Reads label photos and checks unrecognised ingredients | Only what is listed in section 4 |
+| **Google** (Gemini API) | Reads label photos, extracts ingredients from pasted product pages, and checks unrecognised ingredients | Only what is listed in section 4 |
 | **Apple** (App Store, In-App Purchase) | Sells and bills Kyttos Plus | Your purchase. Apple is an independent controller of your Apple account and payment data |
 | **RevenueCat** (subscription management) | Tells the app whether Kyttos Plus is active and restores purchases | An anonymous app user ID (linked to your account ID if you sign in with Apple, so Plus follows you), purchase receipts, country and technical data. No rules, photos or profile names |
 | **PostHog** (product analytics) | Counts and charts how the app is used | Usage events as described in section 2.2. No name, rules, photos, label contents or results |
